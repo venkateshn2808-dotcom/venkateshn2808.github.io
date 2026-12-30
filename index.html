@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For RUPA ❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, serif;
+  color: white;
+  text-align: center;
+  background: linear-gradient(145deg, #210719, #64183e, #a52b57);
+  overflow-x: hidden;
+}
+
+.container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px 18px;
+}
+
+.card {
+  width: 100%;
+  max-width: 480px;
+  padding: 35px 22px;
+  border: 1px solid #ffffff55;
+  border-radius: 25px;
+  background: #ffffff12;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 45px #0005;
+  position: relative;
+  z-index: 2;
+}
+
+.rose {
+  font-size: 65px;
+  animation: float 3s ease-in-out infinite;
+}
+
+h1 {
+  color: #ffd2e4;
+  font-size: 37px;
+  margin: 15px 0;
+}
+
+h2 {
+  color: #ffe1ec;
+  font-size: 25px;
+}
+
+p {
+  line-height: 1.8;
+  font-size: 17px;
+  color: #ffeaf2;
+}
+
+button {
+  border: none;
+  border-radius: 30px;
+  padding: 14px 25px;
+  margin: 10px 5px;
+  font-size: 16px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.primary {
+  background: #ffb5d0;
+  color: #64183e;
+}
+
+.secondary {
+  background: #ffffff;
+  color: #762447;
+}
+
+button:active {
+  transform: scale(.95);
+}
+
+.hidden {
+  display: none;
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  font-size: 20px;
+  pointer-events: none;
+  animation: rise 7s linear forwards;
+  z-index: 1;
+}
+
+@keyframes rise {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes float {
+  50% { transform: translateY(-12px); }
+}
+
+.small {
+  font-size: 13px;
+  color: #ffd4e5;
+  margin-top: 25px;
+}
+
+#celebration {
+  font-size: 23px;
+  color: #ffe1ec;
+  line-height: 1.7;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <div class="card">
+
+    <section id="welcome">
+      <div class="rose">🌹</div>
+      <h1>Hey RUPA ❤️</h1>
+
+      <p>
+        Someone has created a little surprise
+        just for you.
+      </p>
+
+      <p>Are you ready to open it? 🥹</p>
+
+      <button class="primary" onclick="openLetter()">
+        Open My Surprise 💌
+      </button>
+    </section>
+
+    <section id="letter" class="hidden">
+      <div class="rose">💖</div>
+      <h1>My Dearest RUPA</h1>
+
+      <p>
+        I may not be the perfect person,
+        and I may not always find the
+        perfect words...
+      </p>
+
+      <p>
+        But there is one thing I know.
+        You are someone incredibly special
+        to me.
+      </p>
+
+      <p>
+        Your smile makes my day brighter.
+        Your happiness means so much to me.
+      </p>
+
+      <p>
+        If I could choose one beautiful
+        thing again and again,
+        I would choose you. ❤️
+      </p>
+
+      <p>And now, I have one question...</p>
+
+      <button class="primary" onclick="openProposal()">
+        One More Surprise 💍
+      </button>
+    </section>
+
+    <section id="proposal" class="hidden">
+      <div class="rose">💍</div>
+      <h1>RUPA ❤️</h1>
+
+      <h2>Will you be mine forever?</h2>
+
+      <p>
+        I want to make more memories,
+        share more smiles, and create
+        a beautiful future together.
+      </p>
+
+      <p>
+        Would you like to write
+        the next chapter with me?
+      </p>
+
+      <button class="primary" onclick="sayYes()">
+        YES! ❤️
+      </button>
+
+      <button class="secondary" onclick="sayMaybe()">
+        Let me think 😊
+      </button>
+    </section>
+
+    <section id="answer" class="hidden">
+      <div class="rose">🥹❤️</div>
+      <h1>You Made My Day!</h1>
+
+      <div id="celebration">
+        Thank you for sharing this
+        beautiful moment with me.
+        <br><br>
+        Here's to more smiles,
+        memories and happiness together. 🌹
+      </div>
+
+      <p>
+        Forever sending you love,
+      </p>
+
+      <h2>MY LOVE ❤️</h2>
+      <div class="rose">💐</div>
+    </section>
+
+    <section id="maybe" class="hidden">
+      <div class="rose">🌷</div>
+      <h2>Take your time, RUPA ❤️</h2>
+      <p>
+        Your happiness and your feelings
+        matter to me.
+      </p>
+      <p>No pressure. You are special. 💗</p>
+      <button class="primary" onclick="backToProposal()">
+        Back 💌
+      </button>
+    </section>
+
+    <div class="small">
+      Made with endless love ❤️<br>
+      Just for RUPA
+    </div>
+
+  </div>
+</div>
+
+<script>
+function show(id) {
+  document.querySelectorAll("section").forEach(s => {
+    s.classList.add("hidden");
+  });
+
+  document.getElementById(id).classList.remove("hidden");
+  window.scrollTo(0, 0);
+}
+
+function openLetter() {
+  show("letter");
+}
+
+function openProposal() {
+  show("proposal");
+}
+
+function sayYes() {
+  show("answer");
+
+  for (let i = 0; i < 35; i++) {
+    setTimeout(createHeart, i * 100);
+  }
+}
+
+function sayMaybe() {
+  show("maybe");
+}
+
+function backToProposal() {
+  show("proposal");
+}
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+
+  const choices = ["❤️", "💕", "💖", "🌹", "💗"];
+  heart.innerHTML = choices[
+    Math.floor(Math.random() * choices.length)
+  ];
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration =
+    (4 + Math.random() * 4) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 8000);
+}
+
+setInterval(createHeart, 900);
+</script>
+
+</body>
+</html>
